@@ -267,6 +267,12 @@
     return dm.name + ' 일간, ' + STRENGTH_SHORT[dec.category] + ' 명식입니다. ' + elJ(dec.primaryEl, '이가') + ' 필요한 기운이며 ' + best.join('쪽과 ') + '쪽이 길방입니다.';
   }
 
+  /* 기본 사주 풀이 첫머리: 집터 이야기는 넣지 않는다. */
+  function sajuSummaryText(reading) {
+    var dec = reading.decision, dm = DAY_MASTER[reading.dayStem];
+    return dm.name + ' 일간, ' + STRENGTH_SHORT[dec.category] + ' 명식입니다. ' + elJ(dec.primaryEl, '이가') + ' 가장 필요한 기운이고, ' + elJ(dec.secondaryEl, '이가') + ' 이를 받칩니다.';
+  }
+
   var METHOD = [
     ['연주와 월주', '입춘과 12절의 절입 시각을 기준으로 나눕니다. 날짜가 아니라 분 단위 시각으로 가릅니다. 절입 시각은 천문 계산값으로 한국천문연구원 발표와 1분까지 다를 수 있어, 절입 앞뒤 두 시간 안에 태어난 경우는 따로 알려 드립니다.'],
     ['일주와 시주', '서울 경도와 표준 자오선의 차이(약 32분)를 보정하고, 서머타임과 표준시 변경 이력을 반영합니다. 균시차는 넣지 않습니다. 자시는 정자시와 야자시 가운데 고를 수 있습니다. 한국에서 태어난 경우만 다루며, 보정 방식이 다른 만세력과는 시 경계 근처에서 시주가 다를 수 있습니다.'],
@@ -291,7 +297,7 @@
     strengthText: strengthText, extremeNote: extremeNote, yongText: yongText, johuText: johuText, primaryText: primaryText,
     directionText: directionText, tabooText: tabooText, scoreLabel: scoreLabel, regionReasons: regionReasons, priceText: priceText,
     yearText: yearText, monthLabel: monthLabel, monthShort: monthShort, monthReason: monthReason, dayLabel: dayLabel, lunarLabel: lunarLabel,
-    daeunText: daeunText, summaryText: summaryText, METHOD: METHOD, NOTICE: NOTICE, WEEK: WEEK
+    daeunText: daeunText, summaryText: summaryText, sajuSummaryText: sajuSummaryText, METHOD: METHOD, NOTICE: NOTICE, WEEK: WEEK
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.TJ_CONTENT;
 })(typeof window !== 'undefined' ? window : globalThis);
